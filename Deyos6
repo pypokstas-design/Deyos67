@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08090d">
+<title>DAYOS ULTRA</title>
+<style>
+:root{
+ --bg:#08090d;--card:#14151d;--card2:#1b1d27;
+ --text:#f5f5fa;--muted:#858795;
+ --accent:#a78bfa;--glow:#a78bfa55;
+ --line:#ffffff12;--radius:23px;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;overflow-x:hidden;
+ padding-bottom:105px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96)}
+.bg-orb{
+ position:fixed;width:260px;height:260px;border-radius:50%;
+ filter:blur(100px);opacity:.22;pointer-events:none;z-index:-1;
+ background:var(--accent);top:-100px;right:-100px;
+}
+.bg-orb.two{top:auto;right:auto;bottom:0;left:-140px;opacity:.12}
+header{padding:28px 21px 10px}
+.topline{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:14px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--accent)}
+.clock{font-size:12px;color:var(--muted)}
+.greeting{margin-top:30px}
+.greeting h1{font-size:34px;letter-spacing:-1.5px;margin:0}
+.gradient{
+ background:linear-gradient(100deg,var(--accent),#fff);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.date{color:var(--muted);font-size:13px;margin-top:8px}
+main{padding:12px 17px}
+.section{display:none;animation:appear .35s ease}
+.section.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{
+ background:linear-gradient(145deg,var(--card2),var(--card));
+ border:1px solid var(--line);border-radius:var(--radius);
+ padding:19px;margin-bottom:14px;
+ box-shadow:0 12px 35px #0002;
+}
+.card-title{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:13px}
+.hero{
+ min-height:155px;display:flex;flex-direction:column;
+ justify-content:space-between;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,var(--accent)35,#242033 120%);
+}
+.hero:after{content:"✦";position:absolute;right:15px;top:0;font-size:110px;opacity:.12}
+.hero .card-title{color:#ffffffbb}
+.hero h2{font-size:27px;margin:5px 0;max-width:230px}
+.hero p{font-size:12px;color:#ffffffbb;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px}
+.stat b{font-size:25px;display:block;margin-bottom:4px}
+.stat small{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{
+ border:0;background:var(--accent);color:#08090d;
+ font-weight:800;border-radius:14px;padding:13px 17px;
+}
+.btn.secondary{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#ff5e6c22;color:#ff7882}
+.btn.small{padding:9px 12px;font-size:12px}
+.field{
+ width:100%;background:#090a10;border:1px solid var(--line);
+ border-radius:13px;padding:14px;color:var(--text);
+ outline:none;min-width:0;appearance:none;
+}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+textarea.field{resize:vertical;min-height:95px}
+.form{display:flex;gap:8px;margin-top:12px}
+.form .field{flex:1}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.item{
+ background:#ffffff07;border:1px solid var(--line);
+ padding:13px;border-radius:14px;display:flex;
+ align-items:center;gap:10px;min-width:0;
+}
+.item-content{flex:1;min-width:0;overflow-wrap:anywhere}
+.item-content.done{text-decoration:line-through;color:var(--muted)}
+.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.check{
+ width:21px;height:21px;border-radius:7px;
+ border:1px solid var(--muted);flex-shrink:0;
+ background:transparent;color:#08090d;
+}
+.check.checked{background:var(--accent);border-color:var(--accent)}
+.delete{background:none;border:0;color:#ff7882;font-size:18px;padding:5px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:.3s}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ display:flex;justify-content:space-around;
+ padding:12px 7px calc(12px + env(safe-area-inset-bottom));
+ background:#101117eF;backdrop-filter:blur(22px);
+ border-top:1px solid var(--line);
+}
+.nav button{
+ border:0;background:none;color:var(--muted);
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ font-size:10px;min-width:48px;
+}
+.nav button span{font-size:20px}
+.nav button.active{color:var(--accent)}
+.bigtime{font-size:57px;font-weight:800;letter-spacing:-3px;text-align:center;margin:18px 0}
+.timer-ring{
+ width:230px;height:230px;border-radius:50%;margin:20px auto;
+ display:grid;place-items:center;
+ background:conic-gradient(var(--accent) var(--progress,100%),#ffffff12 0);
+ position:relative;
+}
+.timer-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.timer-inner{position:relative;text-align:center}
+.timer-inner small{color:var(--muted)}
+.timer-controls{display:flex;justify-content:center;gap:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:20px;font-size:12px}
+.chip.selected{background:var(--accent);color:#08090d}
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.mood{
+ background:var(--card2);border:1px solid var(--line);
+ border-radius:14px;padding:13px 3px;font-size:23px;
+}
+.mood.selected{border-color:var(--accent);background:var(--glow)}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{
+ background:var(--card);border:1px solid var(--line);
+ padding:17px;border-radius:18px;text-align:left;color:var(--text);
+}
+.tool span{font-size:24px;display:block;margin-bottom:10px}
+.tool b{font-size:13px}
+.tool small{display:block;color:var(--muted);margin-top:5px}
+.result{font-size:19px;font-weight:700;line-height:1.4;padding:16px 0}
+.colors{display:flex;gap:12px;flex-wrap:wrap}
+.color{
+ width:34px;height:34px;border-radius:50%;
+ border:2px solid #ffffff55;
+}
+.toast{
+ position:fixed;top:20px;left:50%;transform:translate(-50%,-20px);
+ background:#292b35;color:white;padding:12px 18px;border-radius:30px;
+ font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+select.field option{background:#14151d}
+@media(min-width:700px){
+ main,header{max-width:650px;margin:auto}
+ .nav{left:50%;right:auto;width:420px;transform:translateX(-50%);border:1px solid var(--line);border-radius:22px 22px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="bg-orb"></div><div class="bg-orb two"></div>
+<div class="toast" id="toast"></div>
+
+<header>
+ <div class="topline">
+  <div class="logo">DAY<span>OS</span> <span style="font-size:9px">ULTRA</span></div>
+  <div class="clock" id="clock">--:--</div>
+ </div>
+ <div class="greeting">
+  <h1 id="greeting">Привет, <span class="gradient">человек.</span></h1>
+  <div class="date" id="date"></div>
+ </div>
+</header>
+
+<main>
+<section class="section active" id="home">
+ <div class="card hero">
+  <div class="card-title">Твой день</div>
+  <div><h2>Сделай сегодня<br>чуть лучше.</h2><p id="heroQuote">Маленький прогресс тоже прогресс.</p></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="taskStat">0</b><small>Активные задачи</small></div>
+  <div class="stat"><b id="habitStat">0%</b><small>Привычки сегодня</small></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="row"><div class="card-title" style="margin:0">Быстрый доступ</div><span>✦</span></div>
+  <div class="tool-grid" style="margin-top:13px">
+   <button class="tool" data-go="tasks"><span>☑️</span><b>Мои задачи</b><small>Планы на день</small></button>
+   <button class="tool" data-go="notes"><span>📝</span><b>Заметки</b><small>Записывай мысли</small></button>
+   <button class="tool" data-go="timer"><span>⏱️</span><b>Фокус</b><small>Время для дела</small></button>
+   <button class="tool" data-go="habits"><span>🔥</span><b>Привычки</b><small>Становись лучше</small></button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-title">Цитата дня</div>
+  <div class="result" id="quote">«Начни. Остальное станет понятнее по пути».</div>
+  <button class="btn secondary small" id="newQuote">Другая цитата ↻</button>
+ </div>
+ <div class="card">
+  <div class="card-title">Настроение</div>
+  <div class="mood-grid" id="homeMoods">
+   <button class="mood" data-mood="😎">😎</button>
+   <button class="mood" data-mood="🙂">🙂</button>
+   <button class="mood" data-mood="😐">😐</button>
+   <button class="mood" data-mood="😴">😴</button>
+   <button class="mood" data-mood="😤">😤</button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="tasks">
+ <div class="card">
+  <div class="card-title">Новая задача</div>
+  <input class="field" id="taskInput" placeholder="Что нужно сделать?" autocomplete="off">
+  <div class="form">
+   <select class="field" id="taskPriority">
+    <option value="Обычный">Обычный приоритет</option>
+    <option value="Важный">Важный</option>
+    <option value="Срочный">Срочный</option>
+   </select>
+   <button class="btn" id="addTask">Добавить</button>
+  </div>
+  <div class="list" id="taskList"></div>
+  <div class="progress"><div id="taskProgress"></div></div>
+  <small id="taskProgressText" style="color:var(--muted)">0% выполнено</small>
+ </div>
+</section>
+
+<section class="section" id="notes">
+ <div class="card">
+  <div class="card-title">Новая заметка</div>
+  <input class="field" id="noteTitle" placeholder="Название заметки">
+  <textarea class="field" id="noteText" placeholder="Напиши что-нибудь..." style="margin-top:9px"></textarea>
+  <button class="btn" id="addNote" style="width:100%;margin-top:9px">Сохранить заметку</button>
+ </div>
+ <div class="card">
+  <div class="card-title">Мои заметки</div>
+  <input class="field" id="noteSearch" placeholder="Поиск заметок...">
+  <div class="list" id="noteList"></div>
+ </div>
+</section>
+
+<section class="section" id="timer">
+ <div class="card">
+  <div class="card-title">Режим концентрации</div>
+  <div class="timer-ring" id="timerRing">
+   <div class="timer-inner"><div class="bigtime" id="timerDisplay">25:00</div><small id="timerLabel">Время работать</small></div>
+  </div>
+  <div class="timer-controls">
+   <button class="btn" id="timerStart">Старт</button>
+   <button class="btn secondary" id="timerReset">Сброс</button>
+  </div>
+  <div class="chips" style="justify-content:center">
+   <button class="chip selected" data-minutes="25">25 минут</button>
+   <button class="chip" data-minutes="15">15 минут</button>
+   <button class="chip" data-minutes="5">5 минут</button>
+   <button class="chip" data-minutes="45">45 минут</button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-title">Совет для фокуса</div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.6">Убери лишние вкладки, выбери одну задачу и работай до конца таймера. Мозг любит делать вид, что одновременно может всё. Он немного преувеличивает.</p>
+ </div>
+</section>
+
+<section class="section" id="habits">
+ <div class="card">
+  <div class="card-title">Новая привычка</div>
+  <div class="form">
+   <input class="field" id="habitInput" placeholder="Например, читать 10 минут">
+   <button class="btn" id="addHabit">+</button>
+  </div>
+  <div class="list" id="habitList"></div>
+  <div class="progress"><div id="habitProgress"></div></div>
+  <small id="habitProgressText" style="color:var(--muted)">0 привычек выполнено</small>
+ </div>
+ <div class="card">
+  <div class="card-title">Зачем это нужно?</div>
+  <p style="color:var(--muted);font-size:13px">Регулярность важнее идеального результата. Отмечай выполненное каждый день.</p>
+ </div>
+</section>
+
+<section class="section" id="study">
+ <div class="card">
+  <div class="card-title">Учебный план</div>
+  <input class="field" id="studySubject" placeholder="Предмет">
+  <input class="field" id="studyWork" placeholder="Что нужно выучить или сделать?" style="margin-top:9px">
+  <button class="btn" id="addStudy" style="width:100%;margin-top:9px">Добавить в план</button>
+  <div class="list" id="studyList"></div>
+ </div>
+ <div class="card">
+  <div class="card-title">Полезный метод</div>
+  <div class="result">Метод 25/5</div>
+  <p style="font-size:13px;color:var(--muted)">25 минут учёбы, затем 5 минут отдыха. После нескольких циклов сделай перерыв подольше.</p>
+ </div>
+</section>
+
+<section class="section" id="shopping">
+ <div class="card">
+  <div class="card-title">Список покупок</div>
+  <div class="form">
+   <input class="field" id="shopInput" placeholder="Что купить?">
+   <button class="btn" id="addShop">+</button>
+  </div>
+  <div class="list" id="shopList"></div>
+ </div>
+</section>
+
+<section class="section" id="tools">
+ <div class="card">
+  <div class="card-title">Мини-инструменты</div>
+  <div class="tool-grid">
+   <button class="tool" data-tool="idea"><span>💡</span><b>Генератор идей</b><small>Найди занятие</small></button>
+   <button class="tool" data-tool="challenge"><span>🎯</span><b>Челлендж</b><small>Задание на день</small></button>
+   <button class="tool" data-tool="excuse"><span>🎭</span><b>Генератор фраз</b><small>Смешные отмазки</small></button>
+   <button class="tool" data-tool="fact"><span>🧠</span><b>Интересный факт</b><small>Узнай новое</small></button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-title" id="generatorTitle">Генератор</div>
+  <div class="result" id="generatorResult">Нажми на любой инструмент выше.</div>
+  <button class="btn secondary" id="generateAgain">Ещё раз ↻</button>
+ </div>
+ <div class="card">
+  <div class="card-title">Калькулятор</div>
+  <input class="field" id="calcInput" placeholder="Например: (25+15)*2">
+  <button class="btn" id="calculate" style="width:100%;margin-top:9px">Посчитать</button>
+  <div class="result" id="calcResult">Ответ появится здесь</div>
+ </div>
+</section>
+
+<section class="section" id="settings">
+ <div class="card">
+  <div class="card-title">Внешний вид</div>
+  <p style="font-size:13px;color:var(--muted)">Выбери цвет интерфейса</p>
+  <div class="colors" id="colors">
+   <button class="color" data-color="#a78bfa" style="background:#a78bfa"></button>
+   <button class="color" data-color="#60a5fa" style="background:#60a5fa"></button>
+   <button class="color" data-color="#34d399" style="background:#34d399"></button>
+   <button class="color" data-color="#fb7185" style="background:#fb7185"></button>
+   <button class="color" data-color="#fbbf24" style="background:#fbbf24"></button>
+   <button class="color" data-color="#e5e7eb" style="background:#e5e7eb"></button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-title">Данные</div>
+  <p style="font-size:13px;color:var(--muted)">Все записи хранятся локально в браузере на этом устройстве.</p>
+  <button class="btn secondary" id="exportData" style="width:100%;margin-bottom:9px">Экспортировать данные</button>
+  <button class="btn danger" id="clearData" style="width:100%">Удалить все данные</button>
+ </div>
+ <div class="card">
+  <div class="card-title">О приложении</div>
+  <h2 style="margin:0">DAYOS ULTRA</h2>
+  <p style="font-size:12px;color:var(--muted)">Version 4.0 · Made for your everyday life.</p>
+ </div>
+</section>
+</main>
+
+<nav class="nav">
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="tasks"><span>☑</span>Задачи</button>
+ <button data-page="timer"><span>◷</span>Фокус</button>
+ <button data-page="notes"><span>▤</span>Заметки</button>
+ <button data-page="tools"><span>✦</span>Ещё</button>
+</nav>
+
+<script>
+"use strict";
+
+/* ---------- STORAGE ---------- */
+const $ = id => document.getElementById(id);
+const DB_KEY = "dayos_ultra_v4";
+
+const defaults = {
+ tasks:[],notes:[],habits:[],study:[],shopping:[],
+ color:"#a78bfa",mood:"",moodDate:""
+};
+
+let db;
+try{
+ db={...defaults,...JSON.parse(localStorage.getItem(DB_KEY)||"{}")};
+}catch(e){db={...defaults}}
+
+function save(){
+ try{localStorage.setItem(DB_KEY,JSON.stringify(db))}
+ catch(e){toast("Не удалось сохранить данные")}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+let toastTimer;
+function toast(message){
+ const el=$("toast");el.textContent=message;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function applyColor(color){
+ db.color=color;
+ document.documentElement.style.setProperty("--accent",color);
+ document.documentElement.style.setProperty("--glow",color+"44");
+ save();
+}
+
+/* ---------- NAVIGATION ---------- */
+function go(page){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const target=$(page);
+ if(target)target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+
+/* ---------- CLOCK ---------- */
+function updateClock(){
+ const now=new Date();
+ $("clock").textContent=now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+ $("date").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ const h=now.getHours();
+ $("greeting").innerHTML=(h<5?"Не спится?":h<12?"Доброе утро,":h<18?"Добрый день,":"Добрый вечер,")+' <span class="gradient">человек.</span>';
+}
+updateClock();setInterval(updateClock,10000);
+
+/* ---------- TASKS ---------- */
+function renderTasks(){
+ const list=$("taskList");
+ list.innerHTML="";
+ if(!db.tasks.length)list.innerHTML='<div class="empty">Пока задач нет. Можно выдохнуть.</div>';
+ db.tasks.forEach(t=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`
+   <button class="check ${t.done?"checked":""}" data-task-check="${t.id}">${t.done?"✓":""}</button>
+   <div class="item-content ${t.done?"done":""}">${esc(t.text)}<small>${esc(t.priority)}</small></div>
+   <button class="delete" data-task-delete="${t.id}">×</button>`;
+  list.appendChild(el);
+ });
+ const total=db.tasks.length,done=db.tasks.filter(t=>t.done).length;
+ const pct=total?Math.round(done/total*100):0;
+ $("taskProgress").style.width=pct+"%";
+ $("taskProgressText").textContent=pct+"% выполнено";
+ $("taskStat").textContent=db.tasks.filter(t=>!t.done).length;
+}
+function addTask(){
+ const input=$("taskInput"),text=input.value.trim();
+ if(!text){toast("Сначала напиши задачу");input.focus();return}
+ db.tasks.unshift({id:uid(),text,priority:$("taskPriority").value,done:false});
+ input.value="";save();renderTasks();toast("Задача добавлена ✓");
+}
+$("addTask").addEventListener("click",addTask);
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask()});
+$("taskList").addEventListener("click",e=>{
+ const check=e.target.closest("[data-task-check]");
+ const del=e.target.closest("[data-task-delete]");
+ if(check){
+  const t=db.tasks.find(x=>x.id===check.dataset.taskCheck);
+  if(t)t.done=!t.done;
+  save();renderTasks();
+ }
+ if(del){
+  db.tasks=db.tasks.filter(x=>x.id!==del.dataset.taskDelete);
+  save();renderTasks();
+ }
+});
+
+/* ---------- NOTES ---------- */
+function renderNotes(){
+ const list=$("noteList"),query=$("noteSearch").value.trim().toLowerCase();
+ list.innerHTML="";
+ const notes=db.notes.filter(n=>(n.title+" "+n.text).toLowerCase().includes(query));
+ if(!notes.length)list.innerHTML='<div class="empty">Заметок не найдено</div>';
+ notes.forEach(n=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`
+   <div class="item-content"><b>${esc(n.title||"Без названия")}</b><small>${esc(n.text).replace(/\n/g," ")}</small><small>${esc(n.date)}</small></div>
+   <button class="delete" data-note-delete="${n.id}">×</button>`;
+  list.appendChild(el);
+ });
+}
+function addNote(){
+ const title=$("noteTitle").value.trim(),text=$("noteText").value.trim();
+ if(!title&&!text){toast("Заметка пустая");$("noteText").focus();return}
+ db.notes.unshift({id:uid(),title,text,date:new Date().toLocaleDateString("ru-RU")});
+ $("noteTitle").value="";$("noteText").value="";
+ save();renderNotes();toast("Заметка сохранена ✓");
+}
+$("addNote").addEventListener("click",addNote);
+$("noteSearch").addEventListener("input",renderNotes);
+$("noteList").addEventListener("click",e=>{
+ const b=e.target.closest("[data-note-delete]");
+ if(!b)return;
+ db.notes=db.notes.filter(n=>n.id!==b.dataset.noteDelete);
+ save();renderNotes();
+});
+
+/* ---------- HABITS ---------- */
+function renderHabits(){
+ const list=$("habitList");list.innerHTML="";
+ if(!db.habits.length)list.innerHTML='<div class="empty">Добавь привычку, которую хочешь развивать.</div>';
+ db.habits.forEach(h=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`
+   <button class="check ${h.done?"checked":""}" data-habit-check="${h.id}">${h.done?"✓":""}</button>
+   <div class="item-content ${h.done?"done":""}">${esc(h.text)}</div>
+   <button class="delete" data-habit-delete="${h.id}">×</button>`;
+  list.appendChild(el);
+ });
+ const total=db.habits.length,done=db.habits.filter(h=>h.done).length;
+ const pct=total?Math.round(done/total*100):0;
+ $("habitProgress").style.width=pct+"%";
+ $("habitProgressText").textContent=done+" из "+total+" привычек выполнено";
+ $("habitStat").textContent=pct+"%";
+}
+function addHabit(){
+ const input=$("habitInput"),text=input.value.trim();
+ if(!text){toast("Напиши название привычки");input.focus();return}
+ db.habits.push({id:uid(),text,done:false});
+ input.value="";save();renderHabits();toast("Привычка добавлена");
+}
+$("addHabit").addEventListener("click",addHabit);
+$("habitInput").addEventListener("keydown",e=>{if(e.key==="Enter")addHabit()});
+$("habitList").addEventListener("click",e=>{
+ const c=e.target.closest("[data-habit-check]");
+ const d=e.target.closest("[data-habit-delete]");
+ if(c){const h=db.habits.find(x=>x.id===c.dataset.habitCheck);if(h)h.done=!h.done;save();renderHabits()}
+ if(d){db.habits=db.habits.filter(x=>x.id!==d.dataset.habitDelete);save();renderHabits()}
+});
+
+/* ---------- STUDY ---------- */
+function renderStudy(){
+ const list=$("studyList");list.innerHTML="";
+ if(!db.study.length)list.innerHTML='<div class="empty">Учебный план пока пуст.</div>';
+ db.study.forEach(s=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`
+   <button class="check ${s.done?"checked":""}" data-study-check="${s.id}">${s.done?"✓":""}</button>
+   <div class="item-content ${s.done?"done":""}"><b>${esc(s.subject)}</b><small>${esc(s.work)}</small></div>
+   <button class="delete" data-study-delete="${s.id}">×</button>`;
+  list.appendChild(el);
+ });
+}
+function addStudy(){
+ const subject=$("studySubject").value.trim(),work=$("studyWork").value.trim();
+ if(!subject||!work){toast("Заполни оба поля");return}
+ db.study.unshift({id:uid(),subject,work,done:false});
+ $("studySubject").value="";$("studyWork").value="";
+ save();renderStudy();toast("Добавлено в план");
+}
+$("addStudy").addEventListener("click",addStudy);
+$("studyList").addEventListener("click",e=>{
+ const c=e.target.closest("[data-study-check]");
+ const d=e.target.closest("[data-study-delete]");
+ if(c){const s=db.study.find(x=>x.id===c.dataset.studyCheck);if(s)s.done=!s.done;save();renderStudy()}
+ if(d){db.study=db.study.filter(x=>x.id!==d.dataset.studyDelete);save();renderStudy()}
+});
+
+/* ---------- SHOPPING ---------- */
+function renderShop(){
+ const list=$("shopList");list.innerHTML="";
+ if(!db.shopping.length)list.innerHTML='<div class="empty">Список пуст</div>';
+ db.shopping.forEach(s=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`
+   <button class="check ${s.done?"checked":""}" data-shop-check="${s.id}">${s.done?"✓":""}</button>
+   <div class="item-content ${s.done?"done":""}">${esc(s.text)}</div>
+   <button class="delete" data-shop-delete="${s.id}">×</button>`;
+  list.appendChild(el);
+ });
+}
+function addShop(){
+ const input=$("shopInput"),text=input.value.trim();
+ if(!text){toast("Напиши, что купить");input.focus();return}
+ db.shopping.unshift({id:uid(),text,done:false});
+ input.value="";save();renderShop();
+}
+$("addShop").addEventListener("click",addShop);
+$("shopInput").addEventListener("keydown",e=>{if(e.key==="Enter")addShop()});
+$("shopList").addEventListener("click",e=>{
+ const c=e.target.closest("[data-shop-check]");
+ const d=e.target.closest("[data-shop-delete]");
+ if(c){const s=db.shopping.find(x=>x.id===c.dataset.shopCheck);if(s)s.done=!s.done;save();renderShop()}
+ if(d){db.shopping=db.shopping.filter(x=>x.id!==d.dataset.shopDelete);save();renderShop()}
+});
+
+/* ---------- TIMER ---------- */
+let duration=25*60,remaining=duration,running=false,interval=null;
+function renderTimer(){
+ const m=Math.floor(remaining/60),s=remaining%60;
+ $("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ $("timerRing").style.setProperty("--progress",(remaining/duration*100)+"%");
+ $("timerStart").textContent=running?"Пауза":"Старт";
+ $("timerLabel").textContent=running?"Сосредоточься":"Время работать";
+}
+function stopTimer(){
+ running=false;clearInterval(interval);interval=null;renderTimer();
+}
+function timerTick(){
+ if(remaining>0){remaining--;renderTimer();return}
+ stopTimer();toast("Время вышло! Сделай перерыв 🎉");
+ $("timerLabel").textContent="Отличная работа!";
+}
+$("timerStart").addEventListener("click",()=>{
+ if(running){stopTimer();return}
+ if(remaining<=0)remaining=duration;
+ running=true;interval=setInterval(timerTick,1000);renderTimer();
+});
+$("timerReset").addEventListener("click",()=>{
+ stopTimer();remaining=duration;renderTimer();
+});
+document.querySelectorAll("[data-minutes]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  stopTimer();duration=Number(b.dataset.minutes)*60;remaining=duration;
+  document.querySelectorAll("[data-minutes]").forEach(x=>x.classList.toggle("selected",x===b));
+  renderTimer();
+ });
+});
+
+/* ---------- MOOD ---------- */
+document.querySelectorAll("[data-mood]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  db.mood=b.dataset.mood;db.moodDate=new Date().toDateString();save();
+  document.querySelectorAll("[data-mood]").forEach(x=>x.classList.toggle("selected",x===b));
+  toast("Настроение сохранено "+db.mood);
+ });
+});
+
+/* ---------- GENERATORS ---------- */
+const generators={
+ idea:{title:"Идея",items:[
+ "Создай собственный мини-сайт.","Попробуй новый рецепт.",
+ "Сделай подборку любимой музыки.","Изучи новую тему за 20 минут.",
+ "Нарисуй логотип вымышленной компании.","Организуй рабочий стол.",
+ "Придумай концепт мобильного приложения.","Сделай фото в необычном стиле."
+ ]},
+ challenge:{title:"Челлендж",items:[
+ "30 минут без социальных сетей.","Выучи 5 новых английских слов.",
+ "Наведи порядок на рабочем столе.","Прочитай 10 страниц книги.",
+ "Сделай что-то творческое.","Разбери одну сложную тему.",
+ "Запиши 3 цели на эту неделю.","Попробуй новый навык."
+ ]},
+ excuse:{title:"Случайная фраза",items:[
+ "Я не опоздал, я проверял ваше терпение.",
+ "Это не ошибка, это альтернативный сценарий.",
+ "Мой мозг загрузился не с той вкладки.",
+ "Я всё контролирую. Почти.",
+ "План был идеальный, но реальность не согласилась.",
+ "Это была стратегическая пауза."
+ ]},
+ fact:{title:"Факт",items:[
+ "У осьминога три сердца.",
+ "Бананы с ботанической точки зрения являются ягодами.",
+ "У акул скелет состоит преимущественно из хряща.",
+ "Мёд при правильном хранении может сохраняться очень долго.",
+ "На Венере день длиннее года.",
+ "У коал уникальные отпечатки пальцев."
+ ]}
+};
+let currentGenerator="idea";
+function generate(){
+ const g=generators[currentGenerator];
+ $("generatorTitle").textContent=g.title;
+ $("generatorResult").textContent=g.items[Math.floor(Math.random()*g.items.length)];
+}
+document.querySelectorAll("[data-tool]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  currentGenerator=b.dataset.tool;generate();
+ });
+});
+$("generateAgain").addEventListener("click",generate);
+
+/* ---------- CALCULATOR ---------- */
+$("calculate").addEventListener("click",()=>{
+ const input=$("calcInput").value.trim();
+ if(!input){toast("Введи выражение");return}
+ if(!/^[0-9+\-*/().%\s]+$/.test(input)){
+  $("calcResult").textContent="Недопустимое выражение";return;
+ }
+ try{
+  const result=Function('"use strict";return ('+input+')')();
+  $("calcResult").textContent=Number.isFinite(result)?String(result):"Не получилось посчитать";
+ }catch(e){$("calcResult").textContent="Проверь выражение"}
+});
+$("calcInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("calculate").click()});
+
+/* ---------- QUOTES ---------- */
+const quotes=[
+ "«Начни. Остальное станет понятнее по пути».",
+ "«Не обязательно быть идеальным, чтобы двигаться вперёд».",
+ "«Большие результаты начинаются с маленьких действий».",
+ "«Твоя главная конкуренция сегодня — это ты вчерашний».",
+ "«Сделанное лучше идеального, которое так и не началось».",
+ "«Сосредоточься на следующем шаге, а не на всей лестнице»."
+];
+function newQuote(){$("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)]}
+$("newQuote").addEventListener("click",newQuote);
+
+/* ---------- COLORS ---------- */
+document.querySelectorAll("[data-color]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  applyColor(b.dataset.color);toast("Цвет изменён");
+ });
+});
+
+/* ---------- EXPORT / RESET ---------- */
+$("exportData").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="dayos-backup.json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ toast("Резервная копия готова");
+});
+$("clearData").addEventListener("click",()=>{
+ if(!confirm("Удалить все задачи, заметки и настройки? Это нельзя отменить."))return;
+ db={...defaults};save();applyColor(db.color);
+ renderAll();toast("Данные очищены");
+});
+
+/* ---------- DAILY RESET ---------- */
+const today=new Date().toDateString();
+if(db.habitDate!==today){
+ db.habits.forEach(h=>h.done=false);
+ db.habitDate=today;save();
+}
+
+/* ---------- STARTUP ---------- */
+function renderAll(){
+ renderTasks();renderNotes();renderHabits();
+ renderStudy();renderShop();renderTimer();
+}
+applyColor(db.color);
+renderAll();
+if(db.moodDate===today){
+ document.querySelectorAll("[data-mood]").forEach(b=>b.classList.toggle("selected",b.dataset.mood===db.mood));
+}
+</script>
+</body>
+</html>
